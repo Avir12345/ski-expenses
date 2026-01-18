@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -345,29 +345,17 @@
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
         import { getDatabase, ref, push, onValue, remove, set } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
 
-        // תצטרך להחליף את זה בהגדרות Firebase שלך
-        // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyA4_aEWPTtCPY_ZvoW1842vYb3lYDN2_vo",
-  authDomain: "avi-ski-trip.firebaseapp.com",
-  databaseURL: "https://avi-ski-trip-default-rtdb.firebaseio.com",
-  projectId: "avi-ski-trip",
-  storageBucket: "avi-ski-trip.firebasestorage.app",
-  messagingSenderId: "885241184614",
-  appId: "1:885241184614:web:3148107695df0a6ad688a7",
-  measurementId: "G-6XKJRXE661"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+        // הגדרות Firebase שלך
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4_aEWPTtCPY_ZvoW1842vYb3lYDN2_vo",
+            authDomain: "avi-ski-trip.firebaseapp.com",
+            databaseURL: "https://avi-ski-trip-default-rtdb.firebaseio.com",
+            projectId: "avi-ski-trip",
+            storageBucket: "avi-ski-trip.firebasestorage.app",
+            messagingSenderId: "885241184614",
+            appId: "1:885241184614:web:3148107695df0a6ad688a7",
+            measurementId: "G-6XKJRXE661"
+        };
 
         const app = initializeApp(firebaseConfig);
         const database = getDatabase(app);
