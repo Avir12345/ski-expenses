@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ניהול הוצאות - טיול סקי</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .members {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .member-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .form-section {
+            padding: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .expenses-section {
+            padding: 30px;
+        }
+
+        .expense-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .expense-details {
+            flex: 1;
+        }
+
+        .expense-amount {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            margin-left: 15px;
+        }
+
+        .expense-description {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .summary-section {
+            background: #f8f9fa;
+            padding: 30px;
+        }
+
+        .total-amount {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .total-amount h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .total-number {
+            font-size: 48px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .per-person {
+            font-size: 24px;
+            color: #764ba2;
+            margin-top: 10px;
+        }
+
+        .settlement {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .settlement-item {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settlement-item:last-child {
+            border-bottom: none;
+        }
+
+        .person-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .balance {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .balance.positive {
+            color: #27ae60;
+        }
+
+        .balance.negative {
+            color: #e74c3c;
+        }
+
+        .balance.zero {
+            color: #95a5a6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎿 ניהול הוצאות טיול סקי</h1>
+            <div class="members">
+                <span class="member-tag">אבי</span>
+                <span class="member-tag">אבירם</span>
+                <span class="member-tag">דוד</span>
+                <span class="member-tag">אורי</span>
+                <span class="member-tag">רמי</span>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2 class="form-title">הוספת הוצאה חדשה</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="payer">מי שילם?</label>
+                    <select id="payer" required>
+                        <option value="">בחר...</option>
+                        <option value="אבי">אבי</option>
+                        <option value="אבירם">אבירם</option>
+                        <option value="דוד">דוד</option>
+                        <option value="אורי">אורי</option>
+                        <option value="רמי">רמי</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">כמה?</label>
+                    <input type="number" id="amount" step="0.01" placeholder="הכנס סכום" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">על מה?</label>
+                    <input type="text" id="description" placeholder="תיאור ההוצאה" required>
+                </div>
+
+                <button type="submit">➕ הוסף הוצאה</button>
+            </form>
+        </div>
+
+        <div class="expenses-section">
+            <h2 class="form-title">רשימת הוצאות</h2>
+            <div id="expensesList"></div>
+        </div>
+
+        <div class="summary-section">
+            <div class="total-amount">
+                <h2>סה"כ הוצאות</h2>
+                <div class="total-number" id="totalAmount">₪0.00</div>
+                <div class="per-person">לאדם: <span id="perPerson">₪0.00</span></div>
+            </div>
+
+            <div class="settlement">
+                <h3 style="margin-bottom: 15px; color: #333;">חישוב סופי</h3>
+                <div id="settlement"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const members = ['אבי', 'אבירם', 'דוד', 'אורי', 'רמי'];
+        let expenses = JSON.parse(localStorage.getItem('skiExpenses')) || [];
+
+        function saveExpenses() {
+            localStorage.setItem('skiExpenses', JSON.stringify(expenses));
+        }
+
+        function deleteExpense(index) {
+            if (confirm('בטוח שרוצה למחוק הוצאה זו?')) {
+                expenses.splice(index, 1);
+                saveExpenses();
+                renderExpenses();
+                calculateSummary();
+            }
+        }
+
+        function renderExpenses() {
+            const list = document.getElementById('expensesList');
+            
+            if (expenses.length === 0) {
+                list.innerHTML = '<div class="empty-state">עדיין לא נוספו הוצאות</div>';
+                return;
+            }
+
+            list.innerHTML = expenses.map((expense, index) => `
+                <div class="expense-item">
+                    <div class="expense-details">
+                        <div><strong>${expense.payer}</strong> שילם</div>
+                        <div class="expense-description">${expense.description}</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div class="expense-amount">₪${expense.amount.toFixed(2)}</div>
+                        <button class="delete-btn" data-index="${index}">🗑️ מחק</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // הוספת event listeners לכפתורי המחיקה
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deleteExpense(index);
+                });
+            });
+        }
+
+        function calculateSummary() {
+            const total = expenses.reduce((sum, exp) => sum + exp.amount, 0);
+            const perPerson = total / members.length;
+
+            document.getElementById('totalAmount').textContent = `₪${total.toFixed(2)}`;
+            document.getElementById('perPerson').textContent = `₪${perPerson.toFixed(2)}`;
+
+            // חישוב איזון
+            const balances = {};
+            members.forEach(member => balances[member] = -perPerson);
+            
+            expenses.forEach(expense => {
+                balances[expense.payer] += expense.amount;
+            });
+
+            const settlement = document.getElementById('settlement');
+            settlement.innerHTML = members.map(member => {
+                const balance = balances[member];
+                const balanceClass = balance > 0.01 ? 'positive' : balance < -0.01 ? 'negative' : 'zero';
+                const balanceText = balance > 0.01 ? `מגיע לו ₪${balance.toFixed(2)}` :
+                                   balance < -0.01 ? `צריך לשלם ₪${Math.abs(balance).toFixed(2)}` :
+                                   'מאוזן ✓';
+                
+                return `
+                    <div class="settlement-item">
+                        <span class="person-name">${member}</span>
+                        <span class="balance ${balanceClass}">${balanceText}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('expenseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const expense = {
+                payer: document.getElementById('payer').value,
+                amount: parseFloat(document.getElementById('amount').value),
+                description: document.getElementById('description').value
+            };
+
+            expenses.push(expense);
+            saveExpenses();
+            renderExpenses();
+            calculateSummary();
+
+            this.reset();
+        });
+
+        // אתחול
+        renderExpenses();
+        calculateSummary();
+    </script>
+</body>
+</html>
